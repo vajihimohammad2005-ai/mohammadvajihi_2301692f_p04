@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crumbl Sustainable Replica</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #121212;
+      color: #ffffff;
+    }
+
+    .top-bar {
+      background-color: #1a1a1a;
+      width: 100vw;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1rem;
+      box-sizing: border-box;
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      color: hotpink;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .title {
+      color: hotpink;
+      font-weight: bold;
+      font-size: 1.5rem;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 60px;
+      left: -200px;
+      width: 200px;
+      height: 100%;
+      background-color: #1e1e1e;
+      transition: left 0.3s ease;
+      padding-top: 1rem;
+    }
+
+    .sidebar a {
+      display: block;
+      color: white;
+      padding: 1rem;
+      text-decoration: none;
+    }
+
+    .sidebar.show {
+      left: 0;
+    }
+
+    .carousel {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .carousel-slide img {
+      max-width: 90vw;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .carousel-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .carousel-buttons button {
+      background-color: hotpink;
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    h2 {
+      text-align: center;
+      color: hotpink;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .cookie-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin: 0 1rem 3rem;
+      width: 100vw;
+      max-width: 100vw;
+      align-items: center;
+      box-sizing: border-box;
+    }
+
+    .cookie-card {
+      background-color: #1e1e1e;
+      padding: 1rem;
+      border-radius: 10px;
+      width: 90vw;
+      max-width: 900px;
+      text-align: center;
+      box-shadow: 0 0 5px rgba(255, 105, 180, 0.3);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cookie-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 10px rgba(255, 105, 180, 0.7);
+    }
+
+    .cookie-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+    }
+
+    .cookie-card button {
+      margin-top: 1rem;
+      background-color: hotpink;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .footer {
+      margin-top: 2rem;
+      width: 100vw;
+    }
+
+    .footer img {
+      width: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    <div class="title">Crumbl</div>
+  </div>
+
+  <div class="sidebar" id="sidebar">
+    <a href="#">Home</a>
+    <a href="#">Deals</a>
+    <a href="#">Order</a>
+  </div>
+
+  <div class="carousel">
+    <div class="carousel-track" id="carousel-track">
+      <div class="carousel-slide"><img src="cookie1.jpg" loading="lazy" alt="Cookie 1"></div>
+      <div class="carousel-slide"><img src="cookie2.jpg" loading="lazy" alt="Cookie 2"></div>
+      <div class="carousel-slide"><img src="cookie3.jpg" loading="lazy" alt="Cookie 3"></div>
+    </div>
+    <div class="carousel-buttons">
+      <button onclick="prevSlide()">‹</button>
+      <button onclick="nextSlide()">›</button>
+    </div>
+  </div>
+
+  <h2>National Flavours</h2>
+
+  <div class="cookie-section">
+    <div class="cookie-card">
+      <img src="cookie1.jpg" alt="Cookie 1" loading="lazy" />
+      <h3>Chocolate Chunk</h3>
+      <p>A rich, buttery cookie packed with oversized chunks of premium dark chocolate for the ultimate indulgence.</p>
+      <button onclick="location.href='cookie1.html'">Learn More</button>
+    </div>
+    <div class="cookie-card">
+      <img src="cookie2.jpg" alt="Cookie 2" loading="lazy" />
+      <h3>Oatmeal Raisin Cookie</h3>
+      <p>Soft and chewy with hearty oats, plump raisins, and a hint of cinnamon for a comforting classic bite.</p>
+      <button onclick="location.href='cookie2.html'">Learn More</button>
+    </div>
+    <div class="cookie-card">
+      <img src="cookie3.jpg" alt="Cookie 3" loading="lazy" />
+      <h3>Oreo Trouble</h3>
+      <p>A decadent cookie infused with crushed Oreo pieces and a creamy swirl, delivering double the crunch and chocolatey chaos.</p>
+      <button onclick="location.href='cookie3.html'">Learn More</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <img src="footer.png" alt="Crumbl Footer" loading="lazy" />
+  </div>
+
+  <script>
+    let sidebar = document.getElementById("sidebar");
+    function toggleSidebar() {
+      sidebar.classList.toggle("show");
+    }
+
+    let slideIndex = 0;
+    const track = document.getElementById('carousel-track');
+    const totalSlides = document.querySelectorAll('.carousel-slide').length;
+
+    function updateCarousel() {
+      const offset = -slideIndex * 100;
+      track.style.transform = `translateX(${offset}%)`;
+    }
+
+    function prevSlide() {
+      slideIndex = (slideIndex - 1 + totalSlides) % totalSlides;
+      updateCarousel();
+    }
+
+    function nextSlide() {
+      slideIndex = (slideIndex + 1) % totalSlides;
+      updateCarousel();
+    }
+  </script>
+</body>
+</html>
